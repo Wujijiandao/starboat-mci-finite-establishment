@@ -1,0 +1,448 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+
+% Nuclear Fusion submission candidate v1.0 - hostile-review repaired
+% Evidence status: linear hierarchy plus sequentially prospectively specified H1C -> S4/S3A -> M1/M2 nonlinear concentration sequence.
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{bm}
+\emergencystretch=2em
+
+\title{Finite-establishment accessibility and concentration-dependent nonlinear suppression of magnetoacoustic cyclotron modes driven by D--$^3$He fusion-born protons}
+\author{Yuzhan Zhang\\Independent Researcher\\\texttt{wujijiandao2333@163.com}\\ORCID: 0009-0000-3121-7972}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fusion-born 14.68 MeV protons in D--$^3$He plasmas are known to drive the magnetoacoustic cyclotron instability (MCI), but a growing local eigenmode need not establish a measurable nonlinear response within a finite drive region. We combine a source-faithful classical Maxwell--Vlasov ring-beam port, controlled phase-space morphing, matched high-field backgrounds, abundance continuation against a reduced establishment clock, orbit-conditioned arbitrary-VDF modal searches, and sequentially prospectively specified 1D3V EPOCH calculations. A benchmark-like favourable ring gives $\gamma/\Omega_p=0.168$; neither increased pitch nor zero signed mean parallel drift supplies a monotonic stability threshold because unstable branches move between wavenumber and cyclotron-harmonic windows. In a matched 20 T background, the strongest sampled favourable-ring branch crosses the reduced K1 condition at $\xi_p^{(D)}\simeq2.48\times10^{-5}$, whereas the orbit-derived matched abundance gives $\gamma/\gamma_{K1}\simeq0.179$; orbit-derived arbitrary VDFs remain K1-null over the frozen sampled modal domain. Nonlinear abundance dependence is then tested directly. An independently frozen H1C replication at $\xi_p^{(e)}=10^{-3}$ gives median fast-proton fractional donor loss $2.03\times10^{-4}$ and a $q=46$--54 magnetic-band ratio 22.2 relative to a no-fast-proton control, satisfying all predeclared criteria. After H1C was frozen, S4/S3A at $5\times10^{-5}$ and $10^{-5}$ were separately preregistered; after those results were frozen, M1/M2 at $3\times10^{-4}$ and $10^{-4}$ were preregistered as an intermediate refinement. All four lower-concentration cases fall below both primary thresholds. Thus, among sampled concentrations, $10^{-3}$ is the lowest tested case classified as established and $3\times10^{-4}$ the highest tested case classified as not established. The classification changes between them for the present homogeneous 1D3V $3\tau_p$ protocol; no unique or universal nonlinear critical concentration is inferred. Orbit escape and open-residence PIC dynamics remain outside the model.
+\end{abstract}
+
+\noindent\textbf{Keywords:} magnetoacoustic cyclotron instability; ion cyclotron emission; D--$^3$He fusion; energetic particles; finite-time establishment; particle-in-cell; concentration-dependent suppression\par
+
+\section{Introduction}
+The aneutronic reaction
+\begin{equation}
+D+{}^3\mathrm{He}\rightarrow \alpha(3.67\ \mathrm{MeV})+p(14.68\ \mathrm{MeV})
+\end{equation}
+creates an unusually energetic proton population. The magnetoacoustic cyclotron instability (MCI) is a well-established candidate mechanism for ion cyclotron emission (ICE) driven by energetic and fusion-born ions, with developed linear, nonlinear and diagnostic connections \cite{Carbajal2014,Carbajal2017,CarbajalCalderon2021}. Recent work has extended this picture across drift-ring parameter studies, beam-driven laboratory ICE and D--$^3$He fusion-born-proton simulations \cite{Kong2023,Samant2025,SladeHarajda2025}. Current experiments continue to observe fast-ion-driven ICE in magnetically confined plasmas, including D--D-fusion-produced tritium ions in EAST and energetic-particle-driven ICE in MAST-U \cite{ZhangEAST2026,DrevalMASTU2026}. These studies reinforce ICE/MCI as an active fast-ion diagnostic and kinetic-physics problem. In particular, the ability of a deliberately MCI-favourable 14.68 MeV D--$^3$He proton population to drive ICE-like fields and redistribute energy is prior physics \cite{SladeHarajda2025}; it is used here as a positive-control class rather than claimed as a new mechanism.
+
+The present question is different. In an open or orbit-conditioned source region, the energetic-proton population may be dilute, its velocity-space structure may depart strongly from an ideal ring, and a collective response may have only a finite time or length over which to develop. A positive infinite-medium growth rate is then not equivalent to a measurable finite-time nonlinear response. We therefore distinguish
+\begin{equation}
+\text{modal MCI existence}
+\quad\text{from}\quad
+\text{finite-establishment accessibility}.
+\end{equation}
+MCI growth is already known to depend strongly on energetic-ion density, velocity spread, propagation angle and resonance geometry \cite{Kong2023}; density dependence by itself is not a novelty claim. Likewise, finite-length beam--plasma studies show that boundaries, system size and losses can materially alter instability behaviour relative to infinite-medium expectations \cite{Sydorenko2016}. Here \emph{finite-establishment accessibility} is an operational question: whether a candidate modal branch can grow on the characteristic time/length available to the reduced source model and whether the corresponding nonlinear response is then actually observed under a matched finite-horizon test.
+
+The analysis proceeds in six layers. First, a source-faithful port of the classical separable-ring subset of a linear Maxwell--Vlasov formulation is regression-tested and used to recover a strong D--$^3$He proton-ring positive-control class. Second, controlled changes of pitch, parallel directedness and harmonic occupancy identify which one-parameter stability intuitions fail. Third, favourable narrow rings are placed in two matched high-field backgrounds inherited from an independent FRC source-to-nozzle study. Fourth, the strongest branches are continued in fast-proton abundance and compared with a reduced finite-establishment clock. Fifth, abundance dependence is tested nonlinearly using a \emph{sequentially prospectively specified} EPOCH programme rather than inferred from $\gamma$. Finally, favourable-ring behaviour is contrasted with frozen arbitrary-VDF modal searches on orbit-derived distributions. The resulting hierarchy is intentionally narrower than a propulsion-feasibility claim and narrower than a universal MCI stability theorem. Its central question is: \emph{does a linearly accessible fusion-born-proton MCI establish a measurable nonlinear response within the available concentration/time window?}
+
+\section{Finite-establishment framework}
+\subsection{Three clocks}
+A finite source region contains at least three distinct timescales:
+\begin{enumerate}
+\item the residence time of an individual energetic donor particle;
+\item the residence or escape time of the collective field or wave packet;
+\item the persistence time of the source distribution, including replenishment.
+\end{enumerate}
+These clocks should not be collapsed into a single particle-transit time. Finite-length beam--plasma studies demonstrate that boundaries, system length and loss processes can change instability development relative to ideal infinite-medium behaviour \cite{Sydorenko2016}. In the present reduced source model, the relevant question is therefore not whether a single donor remains for one e-fold, but whether the candidate modal response can establish on the characteristic collective escape scale assigned to the tested passive-local branch.
+
+For that branch, the reduced establishment scale is
+\begin{equation}
+\gamma_{K1}=\frac{v_g}{L_{\mathrm{drive,eff}}},
+\label{eq:k1}
+\end{equation}
+where $v_g$ is the characteristic wave/group escape speed used by the reduced model and $L_{\mathrm{drive,eff}}$ is the effective driven length. The ratio
+\begin{equation}
+\Pi_{\mathrm{est}}\equiv\frac{\gamma}{\gamma_{K1}}
+\label{eq:piest}
+\end{equation}
+measures the number of linear e-foldings available over one characteristic convective crossing in that model. We use $\Pi_{\mathrm{est}}\ge1$ only as a necessary establishment gate for the tested passive-local modal class. It is neither a nonlinear transfer efficiency nor a universal finite-system instability criterion.
+
+\subsection{Why growth is not transfer}
+Even when Eq.~(\ref{eq:piest}) is satisfied, a second implication remains unproven:
+\begin{equation}
+\text{finite-time establishment}
+\not\Rightarrow
+\text{useful donor-to-target energy partition}.
+\end{equation}
+First-principles PIC work on gyroresonant energetic-ion transfer already demonstrates that early linear growth need not determine the saturated species partition \cite{Dendy2023}. Accordingly, the direct nonlinear observables reserved for the next stage are the separate changes
+\begin{equation}
+\Delta E_p,\quad \Delta E_D,\quad \Delta E_{^3\!He},\quad
+\Delta E_e,\quad \Delta E_E,\quad \Delta E_B,
+\end{equation}
+with, for example,
+\begin{equation}
+\eta_{p\rightarrow D}=\frac{\Delta E_D}{-\Delta E_p}.
+\end{equation}
+The PIC bridge below therefore measures donor loss and matched recipient energies directly rather than inferring a nonlinear efficiency from $\gamma$ alone.
+
+\section{Linear kinetic model and validation}
+\subsection{Source-faithful classical ring-beam port}
+The linear calculations use a Python port of the classical separable-ring subset of the \texttt{LinearMaxwellVlasov.jl} source formulation \cite{CookLMV2022}. The parallel pole integral, perpendicular Bessel integral, susceptibility-tensor assembly, and separable ring/beam distributions were translated from the corresponding source modules rather than re-derived as an unrelated solver. The relativistic species path was not ported because the upstream implementation itself was not treated as a stress-tested reference for that branch.
+
+Three independent regressions were frozen before using the port for the MCI study. A zero-drift numerical ring recovers the analytical perpendicular Maxwellian--Bessel identity with maximum relative error $1.62\times10^{-14}$. The analytical drifting-Maxwellian plasma-dispersion integral agrees with direct complex quadrature to $5.19\times10^{-15}$. Finally, the complete numerical separable Maxwellian susceptibility tensor agrees with the analytical Maxwellian tensor with relative Frobenius error
+\begin{equation}
+6.55\times10^{-16}.
+\end{equation}
+These checks constrain the normalization, Bessel-index, pole-sign and tensor-assembly errors most likely to contaminate the subsequent ring calculations.
+
+\subsection{Benchmark-like D--$^3$He positive-control class}
+The reference background follows the 25\% $^3$He case used by Slade-Harajda, Dendy and Chapman \cite{SladeHarajda2025}:
+\begin{equation}
+n_e=5\times10^{19}\ \mathrm{m^{-3}},\qquad B_0=3.7\ \mathrm{T},
+\end{equation}
+\begin{equation}
+T_e=T_D=T_{^3\!He}=2\ \mathrm{keV},\qquad
+\xi_p^{(e)}\equiv n_p/n_e=10^{-3},
+\end{equation}
+with a strongly driven ring center
+\begin{equation}
+u_{\perp0}/v_A=0.9,\qquad u_{\parallel0}/v_A=6.08.
+\end{equation}
+The exact published ring widths are not assumed. Instead a small explicit width family is treated as a sensitivity, so the calculation is a recovery of the published positive-control \emph{class}, not an exact reproduction of the published growth map.
+
+For 1\%/1\% characteristic perpendicular/parallel widths, the representative root at
+\begin{equation}
+q\equiv kv_A/\Omega_D=32
+\end{equation}
+has
+\begin{equation}
+\omega_r/\Omega_D=25.51728,\qquad
+\gamma/\Omega_p=0.16818.
+\end{equation}
+A narrower 0.1\%/1\% ring gives $\gamma/\Omega_p\simeq0.20170$. The strong branch is unchanged to displayed precision when the harmonic cutoff is varied over $N_h=24,36,50$ and remains stable when perpendicular quadrature is increased from $N_q=80$ to 320.
+
+\section{Controlled phase-space morphing}
+\subsection{Pitch displacement redistributes rather than monotonically removes MCI}
+At fixed $q=32$, increasing the perpendicular ring center from $0.9v_A$ to $1.2v_A$ and $1.5v_A$ suppresses the tracked branch. This by itself could be misread as a pitch threshold. A rescan over $k$ shows otherwise. At fixed proton total speed, progressively larger pitch produces maximum sampled growth rates of approximately
+\begin{equation}
+0.168,\ 0.0891,\ 0.0415,\ 0.01265
+\end{equation}
+for pitch angles $8.42^\circ$, $14.13^\circ$, $19.98^\circ$ and $29.22^\circ$. Narrow positive resonance windows persist at still larger pitch, including $\gamma/\Omega_p\sim10^{-3}$ at about $70.7^\circ$ in the sampled family. High pitch therefore does not define a monotonic MCI no-go; it changes the accessible harmonic and wavenumber windows.
+
+\subsection{Signed parallel drift is not the accessibility variable}
+A second misleading scalar is the signed mean parallel drift. Replacing the one-sided $+6.08v_A$ ring by an equal counter-ring at $\pm6.08v_A$ reduces the $q=32$ growth from $0.168$ to about $0.0999\,\Omega_p$, even though the signed mean parallel velocity becomes zero. The physically relevant quantity is therefore closer to the population and derivative structure on resonant parallel slices than to $|\langle v_\parallel\rangle|$.
+
+For cyclotron harmonic $n$, a useful schematic building block is
+\begin{equation}
+ v_{\parallel,\mathrm{res}}=\frac{\omega-n\Omega_p}{k_\parallel},
+\end{equation}
+and a resonance-overlap functional must sample the distribution near this slice together with the perpendicular Bessel coupling. We do not assign a universal closed form to that functional here; its proper form follows from the complete non-Hermitian susceptibility and species work.
+
+\subsection{Harmonic attribution}
+Projection of the susceptibility onto individual proton harmonics identifies $n=11$ as dominant for the $q=32$ positive control. A synthetic intermediate state in the 20 T background later reopens a strong branch through $n=12$, for which the normalized parallel detuning is approximately
+\begin{equation}
+z_{12}\simeq-0.031.
+\end{equation}
+The non-monotonic resurgence under pitch morphing is therefore consistent with a change of resonant harmonic rather than random numerical scatter.
+
+\section{Fast-proton concentration: known scaling, new use as an establishment gate}
+The dependence of MCI growth on energetic-ion concentration is established prior art. In particular, linear drift-ring studies have quantified transitions between square-root and approximately linear density scalings as velocity spread changes \cite{Kong2023}. We therefore do not claim that ``dilution suppresses MCI'' is new.
+
+What matters here is how that known dependence combines with a finite establishment clock and with physically derived fusion-product abundance. Holding the favourable NF-like ring geometry and thermal background fixed while decreasing $\xi_p^{(e)}=n_p/n_e$ gives the sampled envelope shown in Fig.~\ref{fig:nfdensity}. The maximum growth decreases from $1.68\times10^{-1}\Omega_p$ at $10^{-3}$ to $9.37\times10^{-8}\Omega_p$ at $10^{-5}$. The detailed scan is steep but continuous; no universal zero-growth concentration is inferred.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.82\linewidth]{figure1.pdf}
+\caption{Maximum sampled linear MCI growth for the favourable NF-like ring as the proton concentration is reduced at fixed background and ring geometry. This figure demonstrates a controlled causal density scan; density dependence itself is prior art and is not the novelty claim.}
+\label{fig:nfdensity}
+\end{figure}
+
+\section{Matched high-field backgrounds}
+\subsection{Does the background itself eliminate MCI?}
+The favourable-ring experiment was next repeated in two high-field backgrounds inherited from a matched high-$\beta$ FRC source study, denoted B15 and B20. These states are used here only as controlled plasma backgrounds; the present paper does not claim a complete reactor design. The fast-proton ring is first assigned an artificial abundance of $10^{-3}$ so that background effects can be separated from trace-density effects.
+
+A strict scan over
+\begin{equation}
+\theta=(80^\circ,85^\circ,88^\circ,89.5^\circ),\qquad q=1,\ldots,40
+\end{equation}
+returns multiple positive branches. At $\theta=85^\circ$, the strongest sampled B15 branch is near $q=32$,
+\begin{equation}
+\omega_r/\Omega_D=26.6752855,\qquad \gamma/\Omega_p=0.0846068,
+\end{equation}
+and the strongest B20 branch is near $q=38$,
+\begin{equation}
+\omega_r/\Omega_D=34.3893453,\qquad \gamma/\Omega_p=0.1003763.
+\end{equation}
+Figure~\ref{fig:matchedscan} shows the $85^\circ$ scan. The result directly rejects the hypothesis that the matched high-field background is itself sufficient to remove MCI.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.82\linewidth]{figure2.pdf}
+\caption{Strict favourable-ring scan at $\theta=85^\circ$ in the matched B15 and B20 backgrounds at artificial fast-proton abundance $10^{-3}$. Strong high-harmonic branches remain present.}
+\label{fig:matchedscan}
+\end{figure}
+
+\subsection{Convergence of the strongest branches}
+The B15 $q=32$ and B20 $q=38$ roots were recomputed with harmonic/quadrature settings $(20,100)$, $(30,160)$ and $(40,240)$. The B20 growth changes only from $0.100387$ to $0.100376\,\Omega_p$, while the B15 result is equally stable. Determinant residuals remain at approximately $10^{-16}$--$10^{-18}$ scale. Figure~\ref{fig:convergence} shows this convergence.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.82\linewidth]{figure4.pdf}
+\caption{Harmonic/quadrature convergence of the strongest sampled favourable-ring branches in B15 and B20.}
+\label{fig:convergence}
+\end{figure}
+
+\section{Concentration continuation to finite establishment}
+\subsection{B20 branch-specific crossing}
+We now reduce the ring abundance while holding the B20 background and the $\theta=85^\circ$, $q=38$ branch family fixed. For the matched-state continuation we use
+\begin{equation}
+\xi_p^{(D)}\equiv n_p/n_D,
+\end{equation}
+which differs from the $n_p/n_e$ normalization used in the benchmark-like positive-control section. These normalizations are kept explicit and are not silently interchanged.
+
+The establishment ratio declines continuously from
+\begin{equation}
+\Pi_{\mathrm{est}}=39.22\quad\text{at}\quad \xi_p^{(D)}=10^{-3}
+\end{equation}
+to
+\begin{equation}
+1.378\quad\text{at}\quad3\times10^{-5},
+\qquad
+0.691\quad\text{at}\quad2\times10^{-5}.
+\end{equation}
+Interpolation of this branch gives the branch-specific K1 crossing
+\begin{equation}
+\boxed{\xi_{p,K1}^{(D)}\simeq2.485\times10^{-5}.}
+\end{equation}
+The orbit-derived matched B20 abundance is
+\begin{equation}
+\xi_{p,\mathrm{actual}}^{(D)}=7.673\times10^{-6},
+\end{equation}
+where the same continued branch gives
+\begin{equation}
+\boxed{\gamma/\gamma_{K1}=0.1791.}
+\end{equation}
+An electron current-neutralisation sensitivity changes these values only slightly: the crossing becomes $2.481\times10^{-5}$ and the actual-state ratio becomes $0.1792$. Figure~\ref{fig:k1continuation} displays the non-neutralised continuation.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.82\linewidth]{figure3.pdf}
+\caption{Concentration continuation of the B20 $\theta=85^\circ$, $q=38$ favourable-ring branch. The horizontal line is the reduced K1 establishment condition. Vertical markers show the orbit-derived B20 abundance and the interpolated branch-specific K1 crossing.}
+\label{fig:k1continuation}
+\end{figure}
+
+\subsection{Why no B15 threshold is quoted}
+The analogous B15 $q=32$ branch does not support a clean continuation to the actual abundance. As concentration is reduced, the strong branch degenerates or changes identity; near the actual
+\begin{equation}
+\xi_{p,\mathrm{actual}}^{(D)}=3.288\times10^{-6}
+\end{equation}
+the tracked root has $\gamma/\gamma_{K1}\simeq-2.4\times10^{-5}$. Assigning a single interpolated B15 threshold would therefore imply continuity that the numerical branch does not possess. We report no unique B15 $\xi_{p,K1}$.
+
+
+\section{Sequentially prospective nonlinear concentration tests with EPOCH}
+\subsection{Evidence sequence and matched 1D3V protocol}
+The linear calculations identify abundance as one component of finite-establishment accessibility, but they do not determine nonlinear donor loss or species-energy partition. We therefore use official EPOCH v4.20.1 \cite{Arber2015} in a spatially one-dimensional, three-velocity-component (1D3V) matched-PIC bridge. The nonlinear evidence was not generated as one retrospective five-point sweep. Its status is sequential and explicit. Earlier H0 calculations were completed but did not pass the original broad positive-control gate, and H1 remained exploratory. The $q=46$--54 magnetic band identified during H1 was then frozen before an independent H1C replication. After H1C satisfied its confirmatory criteria, S4/S3A were separately frozen on 23 August 2026 as a prospective concentration-suppression test at $5\times10^{-5}$ and $10^{-5}$. Only after those results were frozen were M1/M2 separately preregistered on 24 August 2026 at $3\times10^{-4}$ and $10^{-4}$ to refine the intermediate concentration interval. This staged design is referred to below as a \emph{sequentially prospectively specified concentration sequence}.
+
+All five concentration cases use the same homogeneous D--$^3$He favourable-ring family in a box of 32 wavelengths of the $q=32$ reference mode, $L_x=0.3059801$ m, with $n_x=6848$ and spectral spacing $\Delta q=1$. Electron, D and $^3$He populations use 64 particles per cell and the fast-proton population uses 128 particles per cell. The horizon is $3\tau_p$, with 61 outputs at $0.05\tau_p$ cadence. A completed S5 run with no fast protons is the common numerical-floor reference; its deck and raw-output hash inventory are pinned and reused unchanged. All prospective production cases use the same 10-rank execution protocol. H1C uses $\xi_p^{(e)}\equiv n_p/n_e=10^{-3}$; S4, S3A, M1 and M2 change only the fast-proton abundance and charge-neutral D density.
+
+For each case we define the fast-proton fractional donor loss
+\begin{equation}
+f_p(t)=\frac{-\Delta E_p(t)}{E_p(0)}
+\end{equation}
+and the matched magnetic-band ratio
+\begin{equation}
+R_B(t)=\frac{P_{46\text{--}54}^{\mathrm{case}}(t)}{P_{46\text{--}54}^{S5}(t)}.
+\end{equation}
+Before H1C execution, establishment was required to satisfy terminal-window median $f_p\ge10^{-4}$, median $R_B\ge5$, positive $q=46$--54 log-amplitude growth with $R^2\ge0.75$, median donor-scale matched closure residual not exceeding 30\%, and endpoint global energy residual below 1\% for both members of the matched pair. The later S4/S3A protocol froze the corresponding suppression rule before those runs: both primary medians had to lie below their H1C thresholds to classify nonlinear establishment as not detected. The still later M1/M2 protocol retained the same two primary thresholds and classified a point as detected if both were above, not detected if both were below, and mixed/transition otherwise. No individual harmonic is substituted post hoc for the frozen $q=46$--54 band.
+
+The energy accounting is explicit. The global energy residual is normalised to the initial particle energy rather than to the large static background-field energy. For matched donor accounting,
+\begin{equation}
+E_{\mathrm{donor}}=-\Delta E_p,
+\end{equation}
+and the matched recipient excess relative to S5 is
+\begin{equation}
+\Delta E_{\mathrm{rec}}=\Delta E_D+\Delta E_{^3\!He}+\Delta E_e+\Delta E_{\mathrm{field}}.
+\end{equation}
+The donor-scale closure metric is
+\begin{equation}
+\epsilon_{\mathrm{cl}}=\frac{|\Delta E_{\mathrm{rec}}-E_{\mathrm{donor}}|}{E_{\mathrm{donor}}}.
+\end{equation}
+These direct nonlinear observables are kept separate from the reduced linear establishment ratio $\Pi_{\mathrm{est}}$.
+
+\subsection{Independent prospective positive-control replication}
+H1C satisfies every frozen confirmatory criterion. Over $2.8\le t/\tau_p\le3.0$, including the final snapshot, the median fast-proton fractional donor loss is
+\begin{equation}
+\boxed{f_p=2.0342\times10^{-4}},
+\end{equation}
+and the median magnetic-band ratio is
+\begin{equation}
+\boxed{R_B=22.222}.
+\end{equation}
+The $q=46$--54 S0 log-amplitude fit over $0.5$--$3\tau_p$ gives
+\begin{equation}
+\gamma/\Omega_p=0.104754,\qquad R^2=0.943433.
+\end{equation}
+The median absolute donor-scale closure residual is 0.03512, while the endpoint global total-energy residuals are 0.207\% for S0 and 0.804\% for S5. At the endpoint the fast-proton donor loss is 9.031 J, with matched gains $+2.500$ J in D+$^3$He, $+2.164$ J in electrons, and $+4.174$ J in field energy. These quantities demonstrate donor loss and matched plasma/field redistribution directly; they are not inferred from the linear growth rate.
+
+\subsection{Sequentially prospective lower-concentration sequence}
+The four subsequently frozen lower-concentration calculations all lie below both primary thresholds. Table~\ref{tab:picbridge} reports the terminal-window medians and classifications. M1 at $3\times10^{-4}$ gives $f_p=2.2786\times10^{-5}$ and $R_B=1.6749$; M2 at $10^{-4}$ gives $f_p=1.0770\times10^{-5}$ and $R_B=1.0218$. S4 at $5\times10^{-5}$ gives $f_p=5.4914\times10^{-6}$ and $R_B=0.8379$, while S3A at $10^{-5}$ gives $f_p=4.2517\times10^{-6}$ and $R_B=0.8215$. Each case is therefore classified as establishment not detected under the protocol frozen before that stage was executed.
+
+The associated $q=46$--54 fits also weaken sharply: M1 gives $\gamma/\Omega_p=0.01466$ with $R^2=0.295$, and M2 gives $0.00154$ with $R^2=0.00346$. M1 retains a local endpoint enhancement near $q\simeq48$, but the frozen full-band ratio and donor-loss indicator both remain below threshold; selecting a single harmonic after seeing the result would change the preregistered observable and is not used for classification.
+
+\begin{table}
+\centering
+\caption{Sequentially prospectively specified nonlinear establishment indicators. Terminal-window medians use $2.8\le t/\tau_p\le3.0$ inclusively. H1C is the independent confirmatory replication; S4/S3A were frozen after H1C as a concentration-suppression test; M1/M2 were frozen subsequently as an intermediate-concentration refinement.}
+\label{tab:picbridge}
+\begin{tabular}{lcccc}
+\toprule
+Case & $\xi_p^{(e)}$ & median $f_p$ & median $R_B$ & classification \\
+\midrule
+H1C & $1.0\times10^{-3}$ & $2.034\times10^{-4}$ & 22.222 & detected \\
+M1 & $3.0\times10^{-4}$ & $2.279\times10^{-5}$ & 1.675 & not detected \\
+M2 & $1.0\times10^{-4}$ & $1.077\times10^{-5}$ & 1.022 & not detected \\
+S4 & $5.0\times10^{-5}$ & $5.491\times10^{-6}$ & 0.838 & not detected \\
+S3A & $1.0\times10^{-5}$ & $4.252\times10^{-6}$ & 0.822 & not detected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.84\linewidth]{figure5.pdf}
+\caption{Sequentially prospective finite-horizon nonlinear concentration sequence. Each primary indicator is normalised to its frozen establishment threshold: $f_p/10^{-4}$ for fractional donor loss and $R_B/5$ for the $q=46$--54 magnetic-band ratio. H1C lies above both thresholds, whereas M1, M2, S4 and S3A lie below both. The figure shows a sampled classification change, not a fitted universal nonlinear threshold.}
+\label{fig:nonlinearbridge}
+\end{figure}
+
+Among the sampled concentrations, H1C at $10^{-3}$ is the lowest tested point classified as establishment detected, whereas M1 at $3\times10^{-4}$ is the highest tested point classified as establishment not detected. The sampled classification therefore changes between these concentrations. If one imposes a single monotonic classification-boundary interpretation for this fixed protocol, its location is constrained by
+\begin{equation}
+\boxed{3\times10^{-4}<\xi_{p,\mathrm{boundary}}^{(e)}<10^{-3}}.
+\end{equation}
+The simulations themselves do not prove uniqueness or monotonicity between sampled points, and no universal $\xi_{\mathrm{crit}}$ is inferred. This statement applies only to the present homogeneous favourable-ring family, the $3\tau_p$ horizon and the frozen staged decision rules. It must not be identified numerically with the B20 $n_p/n_D$ K1 crossing, and it is not a simulation of orbit escape or open-residence dynamics.
+
+\section{Orbit-derived VDF contrast}
+The favourable-ring experiments isolate what the background and abundance permit; they do not reproduce the velocity distribution generated by fast-product orbits and escape. The complementary test uses orbit-derived gyrotropic VDFs from the upstream FRC/SOL source model. Numerical treatment of arbitrary gyrotropic distributions is itself an active methodological problem; recent general frameworks emphasise the need for distribution-resolved dielectric and eigenvalue calculations rather than Maxwellian surrogates \cite{Xie2025,KleinVerscharen2025}.
+
+Three numerical layers were frozen for the present orbit-derived distributions. A relativistic direct arbitrary-VDF determinant scan first tested 36 targeted near-lower-hybrid/proton-harmonic windows and then expanded to 112 sampled B15/B20 wavevectors with ten frequency bands per point. The expanded calculation contained 1120 K1-above argument-principle cells; after contour-resolution and adaptive frequency refinements, no cell retained non-zero winding. Selected dangerous branches and artificial high-density positive controls were independently checked with the Arbitrary Linear Plasma Solver (ALPS) \cite{ALPS2018}. Finally, BO-HH provided a distinct all-eigenvalue discovery route using a Hermite--Hermite representation and matrix eigenproblem \cite{Xie2019,Xie2025}.
+
+The converged BO-HH production calculation used 56 sampled wavevectors per field state and returned 2610 eigenvalues per point. It found
+\begin{equation}
+\boxed{112/112\ \text{sampled B/k points}:\quad N_{K1\text{-pass}}=0.}
+\end{equation}
+The largest residual positive branch occurs at B20, $(k_\perp d_D,k_\parallel d_D)=(4,0.3)$, with
+\begin{equation}
+\gamma/\gamma_{K1}=1.253\times10^{-2},
+\end{equation}
+approximately 80 times below the establishment gate. An initial low-order BO smoke test produced six apparent K1-passing roots, but all six were contradicted by zero-winding direct-determinant boxes and disappeared under two higher truncation levels. They are therefore retained as truncation artifacts, not physical candidates.
+
+The finite-domain statement used here is
+\begin{equation}
+\boxed{\mathcal F_{\mathrm{local,K1}}^{\mathrm{tested\ modal\ sampled\ grid}}=\varnothing.}
+\label{eq:modalnull}
+\end{equation}
+Equation~(\ref{eq:modalnull}) is not a continuous-$k$ no-root theorem. It is limited to the tested matched states, sampled wavevector and frequency domain, present orbit-derived VDFs, passive-local normal-mode/eigenmode class and K1 clock. It does not exclude global/high-Q modes, external forcing, different equilibria or distributions, nonmodal finite-time amplification, or nonlinear transfer outside this modal class.
+
+\section{Discussion}
+\subsection{A layered accessibility cascade}
+The calculations support a staged accessibility hierarchy:
+\begin{equation}
+\begin{split}
+&\text{known fusion-born-proton MCI positive-control class}\\
+&\quad\downarrow\\
+&\text{linear resonance and harmonic accessibility}\\
+&\quad\downarrow\\
+&\text{fast-proton abundance continuation}\\
+&\quad\downarrow\\
+&\text{reduced finite-establishment clock}\\
+&\quad\downarrow\\
+&\text{independent H1C nonlinear confirmation}\\
+&\quad\downarrow\\
+&\text{sequentially prospective concentration classification}\\
+&\quad\downarrow\\
+&\text{orbit-conditioned sampled modal contrast.}
+\end{split}
+\end{equation}
+This sequence is more informative than assigning the upstream null to a single scalar such as field strength, pitch or energetic-ion density. Background changes can preserve strong MCI; pitch changes can move the resonant branch; zero signed parallel drift can coexist with strong growth; and abundance reduction can suppress finite-horizon establishment before the full orbit-conditioned VDF is imposed.
+
+\subsection{What is and is not the novelty}
+Several ingredients are established prior art. MCI as a mechanism for fusion-born-ion ICE is well developed \cite{Carbajal2014,Carbajal2017,CarbajalCalderon2021}; D--$^3$He fusion-born protons driving MCI and redistributing energy have already been demonstrated with EPOCH \cite{SladeHarajda2025}; fast-ion density, velocity spread and propagation-angle dependence of linear MCI have been studied directly \cite{Kong2023}; and nonlinear gyroresonant species-energy transfer can differ from what one would infer from early linear growth \cite{Dendy2023}. The present paper therefore does not claim discovery of MCI, ICE, density suppression or fusion-born-proton drive.
+
+The distinctive contribution is the \emph{evidence architecture} used to ask a narrower question. First, a source-faithful linear positive control is connected to resonance/harmonic structure and a reduced finite-establishment clock. Second, physically derived abundance and orbit-conditioned VDF information are used to test whether an ideal-ring modal picture remains accessible under source-relevant conditions. Third, the linear abundance dependence is not promoted directly to a nonlinear conclusion: a staged, prospectively frozen 1D3V EPOCH sequence measures donor loss and magnetic response against a matched no-fast-proton control. The nonlinear result is therefore an operational finite-horizon classification rather than a claim of a universal stability boundary. In compact form, the central statement is
+\begin{equation}
+\boxed{\text{modal MCI existence}\neq\text{finite-establishment accessibility}.}
+\end{equation}
+The paper does not yet provide a fully coupled orbit-conditioned PIC simulation; rather, it places the ideal-ring nonlinear test and orbit-derived modal test in a common, explicitly bounded evidence hierarchy.
+
+\subsection{Normal modes do not close the finite-time problem}
+The direct determinant, ALPS and BO-HH layers constrain normal-mode/eigenvalue branches. A non-normal finite kinetic system can, in principle, exhibit transient amplification even if its eigenvalue spectrum is stable or sub-K1. The P1 modal null is therefore not promoted into a bound on finite-time propagator gain. Nonmodal amplification, coherent forcing and global field retention remain separate hypotheses requiring their own finite-time tests rather than being silently excluded by Eq.~(\ref{eq:modalnull}).
+
+\section{Limitations}
+The favourable-ring linear calculations use a classical proton susceptibility and homogeneous local backgrounds. The positive-control recovery is deliberately a recovery of a published MCI-capable \emph{class}, not an exact reproduction of the published PIC growth map, because the exact published ring widths are not assumed. The matched B15/B20 states are reduced backgrounds inherited from a source-to-nozzle similarity study, not complete reactor equilibria. The B20 K1 crossing is branch-specific, while the B15 branch does not admit a unique continuation threshold. The orbit-derived K1-null result is finite-domain sampled modal evidence, not a theorem over continuous wavevector space.
+
+The nonlinear bridge is homogeneous 1D3V and finite-horizon. Two-dimensional MCI calculations show that dimensionality can affect nonlinear behaviour \cite{CarbajalCalderon2021}; the present EPOCH layer should therefore be interpreted as a controlled matched causal test, not as a complete device simulation. The orbit-derived arbitrary VDF appears only in the linear modal layer; the PIC calculations retain the favourable-ring family and do not nonlinearly validate the real orbit-derived distribution. Orbit escape, source replenishment and open-boundary residence physics are not included.
+
+The nonlinear concentration evidence is sequentially prospective rather than one globally preregistered five-point sweep. H1C, S4/S3A and M1/M2 were frozen in successive stages before their respective executions. Among sampled points, the classification changes between $3\times10^{-4}$ and $10^{-3}$, but the simulations do not prove a unique monotonic transition between them. A numerical $\xi_{\mathrm{crit}}$ is therefore not fitted. The PIC electron-normalised concentration axis $n_p/n_e$ is also not numerically identified with the B20 linear $n_p/n_D$ K1 continuation.
+
+Each prospective PIC concentration point is one deterministic fixed-rank realization. No random-seed ensemble or 4-rank-versus-10-rank statistical-invariance study has been performed, and no bitwise invariance is claimed. The separation between H1C and the lower-concentration primary indicators is large, but seed and decomposition robustness remain future numerical-validation targets. More generally, $\Pi_{\mathrm{est}}$ is a necessary reduced modal clock rather than a nonlinear efficiency. The H1C energy partition is reported as measured matched redistribution, not as reactor-scale conversion efficiency. Global, externally driven or nonmodal responses can require different establishment measures.
+
+\section{Conclusions}
+A known strongly driven D--$^3$He fusion-born-proton MCI class is recovered in a source-faithful classical Maxwell--Vlasov port with independent regression at $10^{-14}$--$10^{-16}$ scale and stable harmonic/quadrature convergence. Controlled phase-space perturbations show that neither high pitch nor zero signed parallel drift provides a monotonic MCI exclusion; resonant phase-space occupancy and harmonic switching are essential. The favourable-ring concept also remains strongly unstable in the matched 15 and 20 T backgrounds at artificial abundance $10^{-3}$.
+
+On the strongest sampled B20 branch, abundance continuation crosses the reduced K1 establishment gate near $2.48\times10^{-5}$ in the $n_p/n_D$ normalisation and falls to $\gamma/\gamma_{K1}\simeq0.179$ at the orbit-derived matched abundance. Replacing the favourable ring by orbit-derived arbitrary VDFs provides a complementary modal contrast: frozen direct, selected ALPS and independent BO-HH searches find no K1-passing mode over the tested sampled domain, with the largest converged BO residual $1.253\times10^{-2}$ of K1.
+
+The nonlinear implication is tested through a sequentially prospective EPOCH sequence rather than inferred from linear growth. H1C at $\xi_p^{(e)}=10^{-3}$ satisfies all predeclared confirmatory criteria. S4/S3A, frozen only after H1C, and M1/M2, frozen only after S4/S3A, all lie below both primary establishment thresholds at $5\times10^{-5}$, $10^{-5}$, $3\times10^{-4}$ and $10^{-4}$, respectively. Thus the sampled classification changes between $3\times10^{-4}$ and $10^{-3}$ for the present homogeneous 1D3V $3\tau_p$ protocol. A unique or universal nonlinear critical concentration is not inferred.
+
+The combined evidence supports a layered accessibility picture rather than a binary stability claim: an MCI-capable plasma family can possess linearly unstable branches while a strong nonlinear response fails to establish over a finite concentration/time window. The next scientific questions are model-extending rather than prerequisites for the present submission: random-seed and decomposition robustness, two-dimensional dynamics, longer-time saturation, orbit-conditioned/open-residence PIC, and ultimately device-specific energy-transfer efficiency.
+
+\section*{Data and code availability}
+All project-owned code and compact numerical data required to support the linear kinetic, reduced finite-establishment and staged nonlinear concentration-classification claims are included in the accompanying reproducibility archive and public-repository release. The compact supplementary archive contains the frozen linear-stage package; the H1C, S4/S3A and M1/M2 protocols in their actual chronological evidence order; exact EPOCH decks; compact energy and magnetic-spectral tables; decision files; raw-SDF per-file SHA-256 inventories; raw-results archive hashes; analysis code; and package manifests. Complete upstream ALPS, BO, EPOCH, OPEN-ADAS and \texttt{LinearMaxwellVlasov.jl} sources/data are not redistributed as project-owned material and should be obtained from their original projects under their respective licences. Large raw EPOCH SDF archives are retained separately, with archive hashes and per-file inventories supplied for audit. A Zenodo repository DOI will be inserted once the public release record is reserved/published; this metadata addition does not alter the scientific results or frozen numerical evidence.
+
+\section*{Acknowledgements}
+The author gratefully acknowledges Professor Jing Li of the School of Mathematics, Statistics and Mechanics, Beijing University of Technology, and Professor Ji Zhou of the School of Materials Science and Engineering, Tsinghua University, for their encouragement of the author's intellectual curiosity, imaginative thinking, and willingness to pursue unconventional scientific ideas. The author also acknowledges the developers of ALPS, BO, LinearMaxwellVlasov.jl and EPOCH, and the authors of the benchmark MCI/ICE and gyroresonant-transfer studies used here. OpenAI ChatGPT (GPT-5.6 Sol, accessed August 2026) was used to assist manuscript drafting and restructuring, code and workflow development, source-checking support, and preparation of plots from explicitly executed numerical outputs. The author critically reviewed the scientific assumptions, references, code, numerical outputs and final text and retains full responsibility for the work. No language-model-generated numerical values were treated as simulation results without execution and verification.
+
+\begin{thebibliography}{99}
+\bibitem{SladeHarajda2025}
+T. W. Slade-Harajda, R. O. Dendy and S. C. Chapman, ``Simulations of ion cyclotron emission from highly energetic fusion-born protons in aneutronic deuterium-helium-3 plasmas,'' \textit{Nucl. Fusion} \textbf{65}, 096033 (2025), doi:10.1088/1741-4326/adfbda.
+
+\bibitem{Carbajal2014}
+L. Carbajal, R. O. Dendy, S. C. Chapman and J. W. S. Cook, ``Linear and nonlinear physics of the magnetoacoustic cyclotron instability of fusion-born ions in relation to ion cyclotron emission,'' \textit{Phys. Plasmas} \textbf{21}, 012106 (2014), doi:10.1063/1.4861866.
+
+\bibitem{Carbajal2017}
+L. Carbajal, R. O. Dendy, S. C. Chapman and J. W. S. Cook, ``Quantifying Fusion-Born Ion Populations in Magnetically Confined Plasmas Using Ion Cyclotron Emission,'' \textit{Phys. Rev. Lett.} \textbf{118}, 105001 (2017), doi:10.1103/PhysRevLett.118.105001.
+
+\bibitem{CarbajalCalderon2021}
+L. Carbajal and F. A. Calderon, ``On the 2D dynamics of the magnetoacoustic cyclotron instability driven by fusion-born ions,'' \textit{Phys. Plasmas} \textbf{28}, 014505 (2021), doi:10.1063/5.0029616.
+
+\bibitem{Samant2025}
+O. Samant, R. O. Dendy, S. C. Chapman, S. K. P. Tripathi, T. Carter, B. Van Compernolle and J. W. S. Cook, ``Physics of beam-driven ion cyclotron emission in the Large Plasma Device,'' \textit{Nucl. Fusion} \textbf{65}, 066023 (2025), doi:10.1088/1741-4326/add484.
+
+\bibitem{ZhangEAST2026}
+H. Zhang \textit{et al.}, ``Observation and interpretation of core ion cyclotron emission driven by D--D fusion-produced tritium ions in EAST,'' \textit{Nucl. Fusion} \textbf{66}, 056020 (2026), doi:10.1088/1741-4326/ae5836.
+
+\bibitem{DrevalMASTU2026}
+M. B. Dreval \textit{et al.}, ``First observations of two-type energetic particle-driven ion cyclotron emission in MAST-U,'' \textit{Plasma Phys. Control. Fusion} \textbf{68}, 035014 (2026), doi:10.1088/1361-6587/ae4d06.
+
+\bibitem{Dendy2023}
+R. O. Dendy, B. Chapman-Oplopoiou, B. C. G. Reman and J. W. S. Cook, ``Mechanism for Collective Energy Transfer from Neutral Beam-Injected Ions to Fusion-Born Alpha Particles on Cyclotron Timescales in a Plasma,'' \textit{Phys. Rev. Lett.} \textbf{130}, 105102 (2023), doi:10.1103/PhysRevLett.130.105102.
+
+\bibitem{Kong2023}
+H. Kong, H. Xie and J. Sun, ``A linear parameters study of ion cyclotron emission using drift ring beam distribution,'' \textit{Nucl. Fusion} \textbf{63}, 126034 (2023), doi:10.1088/1741-4326/acff0a.
+
+\bibitem{Sydorenko2016}
+D. Sydorenko, I. D. Kaganovich, P. L. G. Ventzek and L. Chen, ``Effect of collisions on the two-stream instability in a finite length plasma,'' \textit{Phys. Plasmas} \textbf{23}, 122119 (2016), doi:10.1063/1.4972543.
+
+\bibitem{Arber2015}
+T. D. Arber \textit{et al.}, ``Contemporary particle-in-cell approach to laser-plasma modelling,'' \textit{Plasma Phys. Control. Fusion} \textbf{57}, 113001 (2015), doi:10.1088/0741-3335/57/11/113001.
+
+\bibitem{ALPS2018}
+D. Verscharen \textit{et al.}, ``ALPS: the Arbitrary Linear Plasma Solver,'' \textit{J. Plasma Phys.} \textbf{84}, 905840403 (2018), doi:10.1017/S0022377818000739.
+
+\bibitem{Xie2019}
+H. S. Xie, ``BO: A unified tool for plasma waves and instabilities analysis,'' \textit{Comput. Phys. Commun.} \textbf{244}, 343--371 (2019), doi:10.1016/j.cpc.2019.06.014.
+
+\bibitem{Xie2025}
+H. Xie, ``Efficient framework for solving plasma waves with arbitrary distributions,'' \textit{Phys. Plasmas} \textbf{32}, 060702 (2025), doi:10.1063/5.0275307.
+
+\bibitem{CookLMV2022}
+J. W. S. Cook, \texttt{LinearMaxwellVlasov.jl} v0.1.0, Zenodo (2022), doi:10.5281/zenodo.6529288.
+
+\bibitem{KleinVerscharen2025}
+K. G. Klein and D. Verscharen, ``The dielectric response of plasmas with arbitrary gyrotropic velocity distributions,'' \textit{Phys. Plasmas} \textbf{32}, 092104 (2025), doi:10.1063/5.0286477.
+\end{thebibliography}
+
+\end{document}
+

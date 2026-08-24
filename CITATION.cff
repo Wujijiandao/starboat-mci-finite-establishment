@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this research code or reproducibility material, please cite the repository release and the associated paper when available."
+title: "Finite-establishment MCI reproducibility workflows for D-3He fusion-born protons"
+type: software
+authors:
+  - family-names: "Zhang"
+    given-names: "Yuzhan"
+    affiliation: "Independent Researcher"
+    email: "wujijiandao2333@163.com"
+    orcid: "https://orcid.org/0009-0000-3121-7972"
+version: "1.9"
+date-released: "2026-08-24"
+license: "MIT"

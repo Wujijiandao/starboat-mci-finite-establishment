@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "222c1726589a556ecb8acb9cf67024ce8235384f4b0c2027393250c5184ed926",
+  "execution": {
+    "S5": "COMPLETE_RC0_41SDF",
+    "S0": "COMPLETE_RC0_41SDF",
+    "pair": "COMPLETE",
+    "nproc": 4
+  },
+  "terminal_at_2tau": {
+    "fast_proton_delta_J": -0.7158010453276802,
+    "fast_proton_donor_loss_J": 0.7158010453276802,
+    "DHe3_excess_S0_minus_S5_J": -0.6587671216927902,
+    "electron_excess_S0_minus_S5_J": 0.2460444584285142,
+    "field_excess_S0_minus_S5_J": 0.4923167129745707,
+    "matched_total_residual_J": -0.6362069956958294,
+    "q32_power_ratio": 5.00646382938737,
+    "S0_global_dtotal_over_initial_particle": 0.0013564587811519,
+    "S5_global_dtotal_over_initial_particle": 0.0053552164621493
+  },
+  "post_hoc_spectral_band_46_54": {
+    "terminal_ratio": 6.6220363440835515,
+    "fit_0p5_2tau_S0_gamma_over_Omegap": 0.1011164602197306,
+    "fit_0p5_2tau_S0_R2": 0.7840757166699099,
+    "fit_0p5_2tau_S5_gamma_over_Omegap": 0.010584801152398902,
+    "fit_0p5_2tau_S5_R2": 0.0327149990849851,
+    "status": "EXPLORATORY_POST_HOC_NOT_CONFIRMATORY"
+  },
+  "gate": {
+    "donor_net_loss": "HAVE",
+    "q32_terminal_separation": "HAVE",
+    "stable_pre_specified_q32_growth": "NOT_PASSED",
+    "post_hoc_q46_54_spectral_emergence": "HAVE_EXPLORATORY",
+    "target_DHe3_gain_above_S5": "NOT_PASSED",
+    "transfer_scale_energy_closure": "NOT_PASSED",
+    "S0_positive_control": "NOT_PASSED",
+    "S4_S3": "NOT_RUN"
+  }
+}

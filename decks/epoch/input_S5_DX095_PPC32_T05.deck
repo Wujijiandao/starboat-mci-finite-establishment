@@ -1,0 +1,91 @@
+# Starboat Official-EPOCH diagnostic deck S5_DX095_PPC32_T05
+# Generated/reconstructed 2026-08-21 from frozen v0.1 parameters + smoke_matrix.json.
+# Evidence boundary: short periodic q=32 four-wavelength local diagnostic, NOT published-scale reproduction.
+
+begin:constant
+  ne0 = 5.0000000000000000e+19
+  nD0 = 2.5000000000000000e+19
+  nHe30 = 1.2500000000000000e+19
+  np0 = 0.0000000000000000e+00
+  Bx0 = 6.4573903817949321e-02
+  Bz0 = 3.6994364720786477e+00
+  Lx = 3.8247509713902547e-02
+  taup = 1.7728236474924085e-08
+  pperp0 = 1.3205847901594652e-20
+  ppar0 = 8.9212839157439421e-20
+  dpperp = 9.0184949350383342e-22
+  dppar = 9.0184949350383342e-22
+  costh = 1.7452406437283598e-02
+  sinth = 9.9984769515639127e-01
+end:constant
+
+begin:control
+  nx = 856
+  x_min = 0.0
+  x_max = Lx
+  t_end = 5.0000000000000000e-01 * taup
+  stdout_frequency = 1000
+  dt_multiplier = 0.90
+end:control
+
+begin:boundaries
+  bc_x_min = periodic
+  bc_x_max = periodic
+end:boundaries
+
+begin:fields
+  ex = 0.0
+  ey = 0.0
+  ez = 0.0
+  bx = Bx0
+  by = 0.0
+  bz = Bz0
+end:fields
+
+begin:species
+  name = electron
+  charge = -1.0
+  mass = 1.0
+  number_density = ne0
+  temp_ev = 2000.0
+  npart_per_cell = 32
+end:species
+
+begin:species
+  name = D
+  charge = 1.0
+  mass = 3.6704829676875165e+03
+  number_density = nD0
+  temp_ev = 2000.0
+  npart_per_cell = 32
+end:species
+
+begin:species
+  name = He3
+  charge = 2.0
+  mass = 5.4958852798798225e+03
+  number_density = nHe30
+  temp_ev = 2000.0
+  npart_per_cell = 32
+end:species
+
+begin:output
+  dt_snapshot = 0.05 * taup
+  full_dump_every = 10
+  restart_dump_every = -1
+  ex = always
+  ey = always
+  ez = always
+  bx = always
+  by = always
+  bz = always
+  number_density = always + species
+  ekbar = always + species
+  temperature = always + species
+  total_energy_sum = always
+  particles = never
+  px = never
+  py = never
+  pz = never
+  particle_energy = never
+end:output

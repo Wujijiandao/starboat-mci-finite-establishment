@@ -1,0 +1,9 @@
+criterion,measured,threshold,operator,decision
+donor_fractional_loss_median_2p8_3p0,0.0002034202513857,0.0001,>=,PASS
+final5_dEp_negative,1.0,1.0,=,PASS
+band46_54_ratio_median_2p8_3p0,22.22202933059821,5.0,>=,PASS
+band46_54_gamma_over_Omegap_0p5_3p0,0.1047540001458924,0.0,>,PASS
+band46_54_R2_0p5_3p0,0.9434326382638182,0.75,>=,PASS
+abs_closure_over_donor_median_2p8_3p0,0.0351212050710667,0.3,<=,PASS
+S0_endpoint_global_residual_frac,0.0020713133157838,0.01,<=,PASS
+S5_endpoint_global_residual_frac,0.0080427621859156,0.01,<=,PASS

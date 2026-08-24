@@ -1,0 +1,126 @@
+{
+  "cases": {
+    "S5_ppc16": {
+      "path": "<local-workspace>/Starboat_OfficialEPOCH_S0_S5_small_outputs_20260821_v0.3/results/S5_DX095_PPC16_T05/energy_spectrum.csv",
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -52.67811956312596,
+      "dE_D_J": 9.545616985703816,
+      "dE_He3_J": 41.95826769771517,
+      "dE_proton_fast_J": null,
+      "dfield_J": 8.358648323337547,
+      "dtotal_J": 7.184413443610538,
+      "dtotal_over_initial_particle": 0.0044704613600952,
+      "Bspec_q32_power_T2": 2.884506790838684e-07,
+      "Bspec_peak_q": 303.99999999999994
+    },
+    "S0_ppc16": {
+      "path": "<local-workspace>/Starboat_OfficialEPOCH_S0_S5_small_outputs_20260821_v0.3/results/S0_DX095_PPC16P128_T05/energy_spectrum.csv",
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -54.54907476757069,
+      "dE_D_J": 9.823099291967935,
+      "dE_He3_J": 42.894824355095096,
+      "dE_proton_fast_J": -0.0311768896808644,
+      "dfield_J": 8.815965072601102,
+      "dtotal_J": 6.95363706239732,
+      "dtotal_over_initial_particle": 0.0011180092255272,
+      "Bspec_q32_power_T2": 3.707505959409505e-07,
+      "Bspec_peak_q": 191.99999999999997
+    },
+    "S5_ppc32": {
+      "path": "<local-workspace>/starboat_epoch_rebuild_v03/runs/S5_DX095_PPC32_T05/energy_spectrum.csv",
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -27.860068854011843,
+      "dE_D_J": 4.655236779803886,
+      "dE_He3_J": 23.3080306331664,
+      "dE_proton_fast_J": null,
+      "dfield_J": 4.131985608546529,
+      "dtotal_J": 4.235184167511761,
+      "dtotal_over_initial_particle": 0.0026350523254487,
+      "Bspec_q32_power_T2": 4.983485749423865e-07,
+      "Bspec_peak_q": 200.0
+    },
+    "S0_ppc32": {
+      "path": "<local-workspace>/starboat_epoch_rebuild_v03/runs/S0_DX095_PPC32P128_T05/energy_spectrum.csv",
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -28.735595189946025,
+      "dE_D_J": 5.336819720233166,
+      "dE_He3_J": 23.3859433166642,
+      "dE_proton_fast_J": 0.0003523975838106,
+      "dfield_J": 4.16142681898782,
+      "dtotal_J": 4.148947063513333,
+      "dtotal_over_initial_particle": 0.0006670523981802,
+      "Bspec_q32_power_T2": 5.399064540320586e-07,
+      "Bspec_peak_q": 127.99999999999996
+    },
+    "S5_ppc64": {
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -15.8932222386685,
+      "dE_D_J": 3.6756549047252074,
+      "dE_He3_J": 12.264804270551169,
+      "dE_proton_fast_J": null,
+      "dfield_J": 1.9819045669573825,
+      "dtotal_J": 2.0291415035608225,
+      "dtotal_over_initial_particle": 0.0012634920273693,
+      "Bspec_q32_power_T2": 2.282079415934373e-07,
+      "Bspec_peak_q": 303.99999999999994
+    },
+    "S0_ppc64": {
+      "time_over_taup": 0.500006235016718,
+      "dE_electron_J": -15.930716364283056,
+      "dE_D_J": 3.737781929116864,
+      "dE_He3_J": 12.04637882530028,
+      "dE_proton_fast_J": -0.014014638001754,
+      "dfield_J": 2.204083809949225,
+      "dtotal_J": 2.0435135620937217,
+      "dtotal_over_initial_particle": 0.000328630944326,
+      "Bspec_q32_power_T2": 1.9656523134597747e-07,
+      "Bspec_peak_q": 191.99999999999997
+    }
+  },
+  "ppc16_matched": {
+    "S5_ion_gain_J": 51.50388468341899,
+    "S0_ion_gain_J": 52.71792364706303,
+    "S0_minus_S5_ion_gain_J": 1.2140389636440432,
+    "proton_donor_loss_J": 0.0311768896808644,
+    "excess_ion_over_donor_loss": 38.94034895947912,
+    "q32_power_ratio_S0_over_S5": 1.2853171194412512
+  },
+  "ppc32_matched": {
+    "S5_ion_gain_J": 27.963267412970286,
+    "S0_ion_gain_J": 28.722763036897366,
+    "S0_minus_S5_ion_gain_J": 0.75949562392708,
+    "proton_donor_loss_J": -0.0003523975838106,
+    "excess_ion_over_donor_loss": null,
+    "q32_power_ratio_S0_over_S5": 1.083391186770177
+  },
+  "thermal_ppc16_to_32": {
+    "S5_ion_floor_reduction_fraction": 0.4570648877292804,
+    "S5_ion_floor_ratio_ppc32_over_ppc16": 0.5429351122707197,
+    "abs_total_closure_ratio_ppc32_over_ppc16": 0.5894363273039419
+  },
+  "ppc64_matched": {
+    "S5_ion_gain_J": 15.940459175276377,
+    "S0_ion_gain_J": 15.784160754417144,
+    "S0_minus_S5_ion_gain_J": -0.1562984208592333,
+    "proton_donor_loss_J": 0.014014638001754,
+    "excess_ion_over_donor_loss": -11.15251216903867,
+    "q32_power_ratio_S0_over_S5": 0.8613426420372664,
+    "S5_abs_total_closure_fraction": 0.0012634920273693,
+    "S0_abs_total_closure_fraction": 0.000328630944326
+  },
+  "thermal_ppc16_32_64": {
+    "S5_ion_floor_J": [
+      51.50388468341899,
+      27.963267412970286,
+      15.940459175276377
+    ],
+    "ppc": [
+      16,
+      32,
+      64
+    ],
+    "ppc32_to_64_reduction_fraction": 0.4299500505480033,
+    "ppc16_to_64_reduction_fraction": 0.6904998666943621,
+    "loglog_power_exponent": -0.8459940320303065
+  }
+}
